@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Server Side Request Forgery Prevention Cheat Sheet",
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/6cd86047a32bb846a14979906475462cecd7cb7e/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md",
+    "file": "ssrf.md",
+    "publication_date": null,
+    "sha256": "17da04a63fd13a3df99fa7d61bb0b25c887ccaad12315e05317a49e5e4fd1bc8",
+    "snapshot_acquired_at": "2026-12-17T18:08:57.235725+00:00"
+  },
+  {
+    "title": "LLM Prompt Injection Prevention Cheat Sheet",
+    "url": "https://github.com/OWASP/CheatSheetSeries/blob/6cd86047a32bb846a14979906475462cecd7cb7e/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md",
+    "file": "prompt-injection.md",
+    "publication_date": null,
+    "sha256": "62b05b77e83daf4ba78718732f02025adf1d0d54edbdfe715670a9ea60a8376c",
+    "snapshot_acquired_at": "2026-12-17T18:08:57.235811+00:00"
+  }
+]

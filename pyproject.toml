@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-research-assistant"
+version = "0.1.0"
+description = "Bounded, evidence-grounded LangGraph research with persistent execution traces"
+requires-python = ">=3.11"
+dependencies = [
+ "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "sqlalchemy>=2.0,<3",
+ "psycopg[binary]>=3.2,<4", "alembic>=1.14,<2", "pydantic-settings>=2.6,<3",
+ "langgraph>=1.0,<2", "langgraph-checkpoint-sqlite>=3,<4", "langchain-openai>=1,<2",
+ "httpx>=0.28,<1", "beautifulsoup4>=4.12,<5", "pypdf>=5,<8",
+ "reportlab>=4.2,<6", "streamlit>=1.40,<2"
+]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.9,<1"]
+[tool.setuptools]
+packages = ["app"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"ui/streamlit_app.py" = ["E402"]
