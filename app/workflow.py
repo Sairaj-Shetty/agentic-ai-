@@ -252,6 +252,13 @@ class Workflow:
             if e["tool"] and e["tool"] not in {"deduplicate", "evidence_check"}
         ]
         nclaims = len(state.get("claims", []))
+        source_map = {s["id"]: s for s in state.get("sources", [])}
+        citations = re.findall(r"\[(S[0-9a-f]+)\]", state["report"])
+        citation_checks = [sid in source_map for sid in citations]
+        quote_checks = [
+            c["source_id"] in source_map and c["quote"] in source_map[c["source_id"]]["content"]
+            for c in state.get("verified", [])
+        ]
         state["metrics"] = {
             "latency_seconds": round(time.time() - state["started_at"], 3),
             "source_retrieval_success": sum(e["status"] == "completed" for e in retrieval)
@@ -261,7 +268,12 @@ class Workflow:
             "tool_failure_rate": sum(e["status"] == "error" for e in calls) / len(calls)
             if calls
             else None,
-            "citation_validity": 1.0 if state.get("verified") else None,
+            "citation_validity": sum(citation_checks) / len(citation_checks)
+            if state.get("verified") and citation_checks
+            else None,
+            "accepted_quote_match_rate": sum(quote_checks) / len(quote_checks)
+            if quote_checks
+            else None,
             "proposed_claim_rejection_rate": len(state["rejected"]) / nclaims if nclaims else None,
             "unsupported_claim_rate": None,  # Factual truth requires a labeled evaluation dataset.
             "iterations": state["iteration"],
